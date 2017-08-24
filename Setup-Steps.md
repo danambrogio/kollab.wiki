@@ -1,4 +1,4 @@
 # Getting Started
-
+## How to run
     > npm install
-    > set DEBUG=myapp:* & npm start
+    > set DEBUG=kollab:* & npm start

@@ -9,3 +9,28 @@ A **User** is a user account owned by one person. It has an account creation dat
 # Relationship Objects
 User --> Friendship <-- User
 The relationship between the users is separate from the actual user object, and has its own table.
+
+# Table Schemas
+## Users
+We store the password hashed with SHA-512, so the password hash field is 128 chars
+
+    CREATE TABLE users (
+      id           BIGINT       NOT NULL AUTO_INCREMENT,
+      username     VARCHAR(20)  NOT NULL,
+      passHash     VARCHAR(40)  NOT NULL,
+      passSalt     CHAR(128)    NOT NULL,
+      email        VARCHAR(50)  NOT NULL,
+      creationDate DATETIME     NOT NULL,
+      isActive     TINYINT      NOT NULL,
+      PRIMARY KEY(id)
+    );
+
+    CREATE TABLE userpreferences (
+      userId    BIGINT      NOT NULL,
+      theme     INT         NOT NULL,
+      timeZone  VARCHAR(64) NOT NULL,
+      
+      FOREIGN KEY (userId)
+            REFERENCES users(id)
+            ON DELETE CASCADE
+    );

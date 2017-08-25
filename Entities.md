@@ -26,10 +26,12 @@ We store the password hashed with SHA-512, so the password hash field is 128 cha
     );
 
     CREATE TABLE userpreferences (
+      id        BIGINT      NOT NULL,
       userId    BIGINT      NOT NULL,
       theme     INT         NOT NULL,
       timeZone  VARCHAR(64) NOT NULL,
-      
+
+      PRIMARY KEY(id),
       FOREIGN KEY (userId)
             REFERENCES users(id)
             ON DELETE CASCADE

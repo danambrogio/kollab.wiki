@@ -17,8 +17,8 @@ We store the password hashed with SHA-512, so the password hash field is 128 cha
     CREATE TABLE users (
       id           BIGINT       NOT NULL AUTO_INCREMENT,
       username     VARCHAR(20)  NOT NULL,
-      passHash     VARCHAR(40)  NOT NULL,
-      passSalt     CHAR(128)    NOT NULL,
+      passHash     CHAR(128)    NOT NULL,
+      passSalt     VARCHAR(20)  NOT NULL,
       email        VARCHAR(50)  NOT NULL,
       creationDate DATETIME     NOT NULL,
       isActive     TINYINT      NOT NULL,

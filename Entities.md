@@ -40,14 +40,14 @@ We store the password hashed with SHA-512, so the password hash field is 128 cha
     );
 
 ## Tasks
-CREATE TABLE tasks (
-  id                  BIGINT       NOT NULL,
-  title               VARCHAR(100) NOT NULL,
-  description         VARCHAR(200),
-  status              INT          NOT NULL,
-  creationDate        DATETIME     NOT NULL,
-  estimatedCompletion DATETIME,
-  completionDate      DATETIME,
-  tags                VARCHAR(100),
-  PRIMARY KEY(id)
-);
+    CREATE TABLE tasks (
+      id                  BIGINT       NOT NULL,
+      title               VARCHAR(100) NOT NULL,
+      description         VARCHAR(200),
+      status              INT          NOT NULL,
+      creationDate        DATETIME     NOT NULL,
+      estimatedCompletion DATETIME,
+      completionDate      DATETIME,
+      tags                VARCHAR(100),
+      PRIMARY KEY(id)
+    );
